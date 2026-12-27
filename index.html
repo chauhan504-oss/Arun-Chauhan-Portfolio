@@ -356,7 +356,7 @@ function closeDestination(){
   if(currentDestinationReturn?.returnHost){currentDestinationReturn.returnHost.hidden=false;currentDestinationReturn.returnHost.scrollIntoView({behavior:'smooth',block:'center'});}
   else document.getElementById('travel').scrollIntoView({behavior:'smooth'});
 }
-destinationBack.addEventListener('click',closeDestination);
+if(destinationBack)destinationBack.addEventListener('click',closeDestination);
 renderProvinces('explored');renderProvinces('dreams');
 document.querySelectorAll('.btn').forEach(button=>button.addEventListener('click',()=>{button.classList.remove('is-clicked');void button.offsetWidth;button.classList.add('is-clicked');button.addEventListener('animationend',()=>button.classList.remove('is-clicked'),{once:true});}));
 document.querySelectorAll('#dream-provinces [data-dream-province]').forEach(button=>{
