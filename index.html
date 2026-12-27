@@ -49,6 +49,7 @@ const pageSections=[...document.querySelectorAll('main > section')].filter(secti
 function openFitnessDetail(){
   pageSections.forEach(section=>section.hidden=true);
   fitnessDetail.hidden=false;
+  document.querySelector('.top').hidden=true;
   document.querySelector('footer').hidden=true;
   window.scrollTo({top:0,behavior:'smooth'});
   history.pushState({fitnessDetail:true},'','#health-fitness');
@@ -56,6 +57,7 @@ function openFitnessDetail(){
 function closeFitnessDetail(){
   fitnessDetail.hidden=true;
   pageSections.forEach(section=>section.hidden=false);
+  document.querySelector('.top').hidden=false;
   document.querySelector('footer').hidden=false;
   if(location.hash==='#health-fitness') history.replaceState({},' ',location.pathname+location.search);
   document.getElementById('interests').scrollIntoView({behavior:'smooth'});
