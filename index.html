@@ -263,6 +263,9 @@ let currentDestinationReturn=null;
 function renderProvinces(kind){
   const host=document.getElementById(kind+'-provinces');
   const placesHost=document.getElementById(kind+'-places');
+  if(!host||!placesHost||!provinceData[kind])return;
+  host.replaceChildren();
+  placesHost.hidden=true;
   Object.entries(provinceData[kind]).forEach(([province,places])=>{
     const button=document.createElement('button');
     button.className='place-button';
@@ -274,7 +277,7 @@ function renderProvinces(kind){
       placesHost.hidden=false;
       placesHost.replaceChildren();
       const heading=document.createElement('h4');heading.textContent=province;placesHost.append(heading);
-      if(!places.length){const note=document.createElement('p');note.className='province-note';note.textContent='No destinations added here yet. More places can be added as you explore Nepal.';placesHost.append(note);return;}
+      if(!places.length){const note=document.createElement('p');note.className='province-note';note.textContent=province==='International'?'International destinations will appear here when you choose the countries and places to add.':(kind==='dreams'?'No dream destinations added here yet. You can add places to this province later.':'No destinations added here yet. More places can be added as you explore Nepal.');placesHost.append(note);return;}
       const list=document.createElement('div');list.className='place-list';
       places.forEach(([name,search])=>{
         const placeButton=document.createElement('button');placeButton.className='place-button';placeButton.type='button';placeButton.textContent=name;
