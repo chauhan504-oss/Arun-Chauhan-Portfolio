@@ -4,7 +4,25 @@
 .province-list{margin-top:18px}.province-places{margin:18px 0 28px;padding:22px;background:#fff;border-left:3px solid var(--gold)}.province-places h4{font:500 22px 'Playfair Display',serif;margin:0 0 14px;color:var(--deep)}.province-note{font-size:12px;color:#817782;margin:8px 0 0}.destination-detail-title{font:500 28px 'Playfair Display',serif;margin:0 0 18px}.destination-inline .intro{margin:0 0 26px;max-width:780px}.travel-heading{font-family:'Playfair Display',serif;font-size:27px;font-weight:500;margin:42px 0 20px}.dream-heading{margin-top:58px}.travel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.travel-card{display:block;position:relative;overflow:hidden;min-height:205px;border-radius:3px;background:#342d38;box-shadow:0 8px 24px #342d3818}.travel-card img{display:block;width:100%;height:205px;object-fit:cover;transition:transform .5s ease,opacity .5s ease}.travel-card:hover img{transform:scale(1.07);opacity:.82}.travel-card span{position:absolute;left:0;right:0;bottom:0;padding:35px 13px 13px;color:white;font-size:14px;font-weight:700;background:linear-gradient(transparent,#1c1722d9)}
 .contact a{display:block;border-bottom:1px solid #342d3825;padding:16px 0;color:#342d38}.contact a span{display:block;font-size:9px;letter-spacing:2px;color:var(--gold)}footer{position:relative;background:linear-gradient(135deg,#241b2d 0%,#30243a 55%,#241b2d 100%);color:#c9bdc9;padding:38px 7% 30px;font-size:12px;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:flex-start;gap:8px;text-align:left;border-top:1px solid #e0a07855}footer:before{content:'';width:46px;height:2px;background:var(--gold);display:block;margin-bottom:5px;align-self:flex-start}footer>b{display:block;margin:0;color:#ffffff;font-size:28px;letter-spacing:2.8px;font-family:'Playfair Display',serif;align-self:flex-start;text-align:left}footer>b .footer-arun{color:#ffffff}footer>b .footer-chauhan{color:var(--gold)}footer .footer-motto{display:block;margin:0;color:#ffffff;font-size:11px;letter-spacing:1.25px;line-height:1.9;font-weight:700;text-align:left;align-self:flex-start}footer .footer-motto-first{color:#e8b18f}footer .footer-motto-second{color:#ffffff}footer .footer-socials{position:absolute;right:7%;top:91px;display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0;align-self:auto}footer .footer-socials a{width:32px;height:32px;border:1px solid #e0a07888;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#e8b18f;transition:all .25s ease}footer .footer-socials svg{width:16px;height:16px;fill:currentColor}footer .footer-socials a:hover{background:var(--gold);border-color:var(--gold);color:#241b2d;transform:translateY(-3px)}footer>span:last-child{display:block;margin:12px 0 0;padding-top:13px;border-top:1px solid #ffffff20;line-height:1.8;text-align:center;text-indent:0;align-self:center;flex:0 0 100%;width:100%;box-sizing:border-box;color:#c9bdc9;font-size:11px}footer>span:last-child b{color:var(--gold);font-weight:700}footer>span:last-child a{color:inherit;text-decoration:none}footer>span:last-child a:hover{text-decoration:underline;text-decoration-color:var(--gold)}
 @media(max-width:650px){.back-home-bottom{margin-right:-4vw}.top{padding:15px 6%}nav{gap:12px;font-size:10px;flex-wrap:wrap;justify-content:flex-end}.hero{padding:55px 7%;min-height:510px}.hero-inner{grid-template-columns:1fr;gap:24px}.hero-photo{justify-self:start;width:min(62%,250px);max-width:250px;aspect-ratio:4/4.6;transform:none}.hero h1{font-size:51px}.section{padding:65px 7%}.cards,.split{grid-template-columns:1fr}.photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-item img{height:155px}.place-button{font-size:12px;padding:10px 12px}.travel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.travel-card,.travel-card img{min-height:150px;height:150px}.travel-card span{font-size:12px;padding:28px 9px 9px}.cards{gap:12px}footer{padding:30px 7% 24px;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:flex-start;gap:8px;text-align:left}footer .footer-socials{top:78px;right:7%;gap:7px}footer .footer-socials a{width:29px;height:29px}footer>b{display:block;margin:0;font-size:24px;letter-spacing:2.5px;flex:0 0 auto;align-self:flex-start}footer span{display:block;margin-top:0;font-size:11px;line-height:1.9}footer .footer-motto{font-size:10px;letter-spacing:.8px;line-height:1.9;font-weight:700;color:#e0a078;margin-top:0;text-align:left;flex:0 0 auto;align-self:flex-start}footer>span:last-child{margin-top:10px;padding-top:12px;font-size:10px;text-align:center;align-self:center;flex:0 0 100%;width:100%}}
-.section#travel{background:linear-gradient(135deg,#ffffff 0%,#fbf8f5 58%,#f1e9e5 100%)}</style></head><body>
+.section#travel{background:linear-gradient(135deg,#ffffff 0%,#fbf8f5 58%,#f1e9e5 100%)}
+/* Annapurna Base Camp five-photo gallery and viewer */
+.abc-photo-item{appearance:none;border:0;padding:0;text-align:left;width:100%;cursor:pointer;font:inherit}
+.abc-photo-item:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.abc-viewer{position:fixed;inset:0;z-index:1000;background:#17121deF;display:flex;align-items:center;justify-content:center;padding:24px}
+.abc-viewer[hidden]{display:none}
+.abc-viewer-panel{position:relative;width:min(100%,1050px);max-height:94vh;overflow:auto;background:#f7f3ef;padding:22px 24px 20px;box-shadow:0 24px 80px #0008}
+.abc-viewer-close{position:absolute;right:12px;top:10px;z-index:2;width:42px;height:42px;border:0;border-radius:50%;background:#30243a;color:white;font-size:30px;line-height:1;cursor:pointer}
+.abc-viewer-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:300px;padding:12px 52px 0}
+.abc-viewer-main{display:block;width:auto;max-width:100%;height:min(62vh,650px);object-fit:contain;box-shadow:0 8px 28px #30243a20}
+.abc-viewer-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:54px;border:0;background:#30243a;color:#fff;font-size:34px;line-height:1;cursor:pointer}
+.abc-viewer-prev{left:0}.abc-viewer-next{right:0}
+.abc-viewer-caption{text-align:center;margin:14px 0 12px;font-size:11px;letter-spacing:2px;font-weight:700;color:#76506f}
+.abc-viewer-thumbs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.abc-viewer-thumb{width:94px;height:68px;padding:3px;border:2px solid transparent;background:#fff;cursor:pointer;opacity:.72}
+.abc-viewer-thumb.active{border-color:var(--gold);opacity:1}
+.abc-viewer-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:650px){.abc-viewer{padding:10px}.abc-viewer-panel{padding:54px 10px 14px;max-height:96vh}.abc-viewer-stage{min-height:230px;padding:0 34px}.abc-viewer-main{height:auto;max-height:52vh;max-width:100%}.abc-viewer-arrow{width:30px;height:44px;font-size:27px}.abc-viewer-thumb{width:62px;height:50px}.abc-viewer-thumbs{gap:6px}}
+</style></head><body>
 <header class="top"><a class="brand" href="#home">ARUN <b>CHAUHAN</b></a><nav><a href="#about">About</a><a href="#career">Career</a><a href="#interests">Interests</a><a href="#travel">Travel</a><a href="#contact">Contact</a></nav></header>
 
 <main><section class="hero" id="home"><div class="hero-inner"><div class="hero-copy"><p class="eyebrow">PERSONAL PORTFOLIO · NEPAL</p><h1 class="tagline">A professional by career.<br><em>An explorer by heart.</em></h1><p>I'm Arun Chauhan — a banking professional, fitness enthusiast, sports lover, reader and traveller. I believe in integrity, discipline, curiosity and continuous personal growth.</p><a class="btn" href="#about">EXPLORE MY JOURNEY ↗</a></div><img class="hero-photo" src="images/arun.jpeg" alt="Arun Chauhan"></div></section>
@@ -339,14 +357,50 @@ function openDestination(name,search,province,kind,returnHost){
   window.scrollTo({top:0,behavior:'smooth'});
   loadDestinationPhotos(search,name);
 }
+function openAbcPhotoViewer(startIndex){
+  const photos=Array.from({length:5},(_,i)=>({src:'images/abc'+(i+1)+'.jpeg',alt:'Annapurna Base Camp travel photograph '+(i+1)}));
+  let active=startIndex;
+  let overlay=document.getElementById('abc-photo-viewer');
+  if(!overlay){
+    overlay=document.createElement('div');overlay.id='abc-photo-viewer';overlay.className='abc-viewer';overlay.hidden=true;
+    overlay.innerHTML='<div class="abc-viewer-panel" role="dialog" aria-modal="true" aria-label="Annapurna Base Camp photo gallery"><button class="abc-viewer-close" type="button" aria-label="Close gallery">×</button><div class="abc-viewer-stage"><button class="abc-viewer-arrow abc-viewer-prev" type="button" aria-label="Previous photo">‹</button><img class="abc-viewer-main" alt="Annapurna Base Camp photograph"><button class="abc-viewer-arrow abc-viewer-next" type="button" aria-label="Next photo">›</button></div><div class="abc-viewer-caption"></div><div class="abc-viewer-thumbs" aria-label="Choose a photo"></div></div>';
+    document.body.append(overlay);
+    overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.hidden=true;});
+    overlay.querySelector('.abc-viewer-close').addEventListener('click',()=>overlay.hidden=true);
+    overlay.querySelector('.abc-viewer-prev').addEventListener('click',()=>{active=(active+photos.length-1)%photos.length;paint();});
+    overlay.querySelector('.abc-viewer-next').addEventListener('click',()=>{active=(active+1)%photos.length;paint();});
+    document.addEventListener('keydown',e=>{if(overlay.hidden)return;if(e.key==='Escape')overlay.hidden=true;if(e.key==='ArrowLeft'){active=(active+photos.length-1)%photos.length;paint();}if(e.key==='ArrowRight'){active=(active+1)%photos.length;paint();}});
+  }
+  function paint(){
+    const main=overlay.querySelector('.abc-viewer-main');main.src=photos[active].src;main.alt=photos[active].alt;
+    overlay.querySelector('.abc-viewer-caption').textContent='ANNAPURNA BASE CAMP · '+(active+1)+' / '+photos.length;
+    const thumbs=overlay.querySelector('.abc-viewer-thumbs');thumbs.replaceChildren();
+    photos.forEach((photo,index)=>{const button=document.createElement('button');button.type='button';button.className='abc-viewer-thumb'+(index===active?' active':'');button.setAttribute('aria-label','Open photo '+(index+1));const image=document.createElement('img');image.src=photo.src;image.alt='';button.append(image);button.addEventListener('click',()=>{active=index;paint();});thumbs.append(button);});
+  }
+  paint();overlay.hidden=false;document.body.style.overflow='hidden';
+  overlay.querySelector('.abc-viewer-close').focus();
+  overlay.addEventListener('transitionend',()=>{if(overlay.hidden)document.body.style.overflow='';},{once:true});
+}
 async function loadDestinationPhotos(search,name){
+  const isAbc=name==='Annapurna Base Camp (ABC)';
+  destinationGallery.replaceChildren();
+  const heading=document.createElement('h3');heading.textContent=name+' — Photo Gallery';destinationGallery.append(heading);
+  if(isAbc){
+    const grid=document.createElement('div');grid.className='photo-gallery abc-photo-grid';
+    for(let i=1;i<=5;i++){
+      const button=document.createElement('button');button.type='button';button.className='photo-item abc-photo-item';button.setAttribute('aria-label','Open Annapurna Base Camp photo '+i);
+      const img=document.createElement('img');img.loading='lazy';img.src='images/abc'+i+'.jpeg';img.alt='Annapurna Base Camp photo '+i;
+      const caption=document.createElement('span');caption.textContent='Annapurna Base Camp · '+i;
+      button.append(img,caption);button.addEventListener('click',()=>openAbcPhotoViewer(i-1));grid.append(button);
+    }
+    destinationGallery.append(grid);return;
+  }
   try{
     const api='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+search)+'&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url&iiurlwidth=1000&format=json&origin=*';
     const response=await fetch(api);if(!response.ok)throw new Error('Photo service unavailable');
     const data=await response.json();
     const pages=Object.values(data.query?.pages||{}).filter(page=>page.imageinfo&&page.imageinfo[0]?.thumburl);
-    destinationGallery.replaceChildren();
-    const heading=document.createElement('h3');heading.textContent=name+' — Photo Gallery';destinationGallery.append(heading);
+    destinationGallery.replaceChildren();destinationGallery.append(heading);
     if(!pages.length){const note=document.createElement('p');note.className='photo-status';note.textContent='No matching photos were found right now. Please try again later.';destinationGallery.append(note);return;}
     const grid=document.createElement('div');grid.className='photo-gallery';
     pages.forEach(page=>{
@@ -356,7 +410,7 @@ async function loadDestinationPhotos(search,name){
       link.append(img,caption);grid.append(link);
     });
     destinationGallery.append(grid);
-  }catch(error){destinationGallery.innerHTML='<h3>'+name+' — Photo Gallery</h3><p class="photo-status">Photos could not be loaded right now. Please try again shortly.</p>';}
+  }catch(error){destinationGallery.replaceChildren(heading);const note=document.createElement('p');note.className='photo-status';note.textContent='Photos could not be loaded right now. Please try again shortly.';destinationGallery.append(note);}
 }
 function closeDestination(){
   document.querySelectorAll('main > section').forEach(section=>section.hidden=false);
