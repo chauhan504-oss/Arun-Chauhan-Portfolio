@@ -321,6 +321,7 @@ async function loadDestinationPhotos(search,name){
 function closeDestination(){
   destinationDetail.hidden=true;
   document.querySelectorAll('main > section').forEach(section=>section.hidden=false);
+  ['fitness-detail','sports-detail','literature-detail','music-detail','thinking-detail'].forEach(id=>document.getElementById(id).hidden=true);
   document.querySelector('.top').hidden=false;document.querySelector('footer').hidden=false;
   if(location.hash.startsWith('#destination-'))history.replaceState({},'',location.pathname+location.search);
   if(currentDestinationReturn?.returnHost){currentDestinationReturn.returnHost.hidden=false;currentDestinationReturn.returnHost.scrollIntoView({behavior:'smooth',block:'center'});}
