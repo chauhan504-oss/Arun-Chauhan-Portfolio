@@ -94,7 +94,7 @@
 </section>
 <section class="section" id="travel"><div class="label">TRAVEL & EXPLORATION</div><h2>Collect experiences,<br><em>not just photographs.</em></h2><p class="intro">Explore Nepal province by province. Choose a province to discover destinations, then select a place to open its photo gallery.</p>
 <h3 class="travel-heading">Places explored</h3><div class="place-list province-list" id="explored-provinces"></div><div class="province-places" id="explored-places" hidden></div>
-<h3 class="travel-heading dream-heading">Dream destinations</h3><div class="place-list province-list" id="dream-provinces"></div><div class="province-places" id="dream-places" hidden></div></section>
+<h3 class="travel-heading dream-heading">Dream destinations</h3><div class="place-list province-list dream-province-list" id="dream-provinces"><button class="place-button" type="button" data-dream-province="Koshi Province">Koshi Province</button><button class="place-button" type="button" data-dream-province="Madhesh Province">Madhesh Province</button><button class="place-button" type="button" data-dream-province="Bagmati Province">Bagmati Province</button><button class="place-button" type="button" data-dream-province="Gandaki Province">Gandaki Province</button><button class="place-button" type="button" data-dream-province="Lumbini Province">Lumbini Province</button><button class="place-button" type="button" data-dream-province="Karnali Province">Karnali Province</button><button class="place-button" type="button" data-dream-province="Sudurpashchim Province">Sudurpashchim Province</button><button class="place-button" type="button" data-dream-province="International">International</button></div><div class="province-places" id="dream-places" hidden></div></section>
 <section class="section fitness-detail" id="destination-detail" hidden><button class="back-button" id="destination-back" type="button">← Back to destinations</button><div class="label" id="destination-region">TRAVEL & EXPLORATION</div><h2 id="destination-title">Destination</h2><p class="intro" id="destination-description">Explore the beauty of Nepal.</p><div class="photo-results" id="destination-gallery" aria-live="polite"><p class="photo-status">Loading destination photos...</p></div></section>
 <section class="section" id="opinion"><div class="label">THOUGHTS & PERSPECTIVES</div><h2>My <em>Opinion Lens.</em></h2><p class="intro">I enjoy exploring ideas and discussing society, financial literacy, personal development, awareness and everyday life. I aim to share perspectives, encourage awareness and promote meaningful discussions grounded in facts, understanding and responsible thinking.</p></section>
 <section class="section dark contact" id="contact"><div class="label">LET'S CONNECT</div><div class="split"><div><h2>Let's start a<br><em>conversation.</em></h2><p>Open to professional connections, banking-related discussions, knowledge sharing and meaningful conversations.</p></div><div><a href="mailto:arunchauhan@gmail.com"><span>EMAIL</span>arunchauhan@gmail.com</a><a href="tel:+9779857026850"><span>PHONE</span>+977 985-7026850</a><a href="https://wa.me/9779857026850" target="_blank" rel="noopener"><span>WHATSAPP</span>Message Arun on WhatsApp ↗</a><a href="https://www.facebook.com/arun.chauhan.413683" target="_blank" rel="noopener"><span>FACEBOOK</span>Arun Chauhan ↗</a><a href="https://maps.google.com/?q=Butwal+Rupandehi+Nepal" target="_blank" rel="noopener"><span>LOCATION</span>Butwal, Rupandehi, Nepal</a></div></div></section></main>
@@ -351,5 +351,22 @@ function closeDestination(){
 }
 destinationBack.addEventListener('click',closeDestination);
 renderProvinces('explored');renderProvinces('dreams');
+document.querySelectorAll('#dream-provinces [data-dream-province]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const province=button.dataset.dreamProvince;
+    const places=provinceData.dreams[province]||[];
+    const host=document.getElementById('dream-provinces');
+    const placesHost=document.getElementById('dream-places');
+    host.querySelectorAll('.place-button').forEach(item=>item.classList.remove('active'));
+    button.classList.add('active');
+    placesHost.hidden=false;
+    placesHost.replaceChildren();
+    const heading=document.createElement('h4');heading.textContent=province;placesHost.append(heading);
+    if(!places.length){const note=document.createElement('p');note.className='province-note';note.textContent=province==='International'?'International destinations will appear here when you choose the countries and places to add.':'No dream destinations added here yet. You can add places to this province later.';placesHost.append(note);return;}
+    const list=document.createElement('div');list.className='place-list';
+    places.forEach(([name,search])=>{const item=document.createElement('button');item.className='place-button';item.type='button';item.textContent=name;item.addEventListener('click',()=>openDestination(name,search,province,'dreams',placesHost));list.append(item);});
+    placesHost.append(list);placesHost.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+});
 window.addEventListener('popstate',()=>{if(!destinationDetail.hidden)closeDestination();});
 </script></body></html>
