@@ -289,6 +289,11 @@ function renderProvinces(kind){
     button.type='button';
     button.textContent=province;
     button.addEventListener('click',()=>{
+      if(!placesHost.hidden && button.classList.contains('active')){
+        placesHost.hidden=true;
+        button.classList.remove('active');
+        return;
+      }
       host.querySelectorAll('.place-button').forEach(item=>item.classList.remove('active'));
       button.classList.add('active');
       placesHost.hidden=false;
@@ -357,6 +362,11 @@ document.querySelectorAll('#dream-provinces [data-dream-province]').forEach(butt
     const places=provinceData.dreams[province]||[];
     const host=document.getElementById('dream-provinces');
     const placesHost=document.getElementById('dream-places');
+    if(!placesHost.hidden && button.classList.contains('active')){
+      placesHost.hidden=true;
+      button.classList.remove('active');
+      return;
+    }
     host.querySelectorAll('.place-button').forEach(item=>item.classList.remove('active'));
     button.classList.add('active');
     placesHost.hidden=false;
